@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JK Hardscapes &amp; Excavating | Premium Ponds, Patios &amp; Custom Builds – Northeast Ohio</title>
+  <meta name="description" content="JK Hardscapes &amp; Excavating — Northeast Ohio's premier hardscape and excavation specialists. Custom koi ponds, brick patios, and high-end sheds serving Cleveland, Akron, Canton and surrounding areas.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0f1a14',
+              900: '#1a2d22',
+              800: '#243d30',
+            },
+            gold: {
+              400: '#d4b483',
+              500: '#c8a96e',
+              600: '#b8965a',
+            },
+            cream: '#f5f0e8',
+            sage: '#7a8c80',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #0f1a14; color: #f5f0e8; font-family: 'Inter', sans-serif; }
+
+    /* Fade-up scroll animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav */
+    #navbar { transition: background-color 0.35s ease, box-shadow 0.35s ease; }
+
+    /* Gold button */
+    .btn-gold {
+      background: #c8a96e;
+      color: #0f1a14;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-gold:hover { background: #d4b483; transform: translateY(-2px); }
+
+    /* Service card hover */
+    .service-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.45), 0 0 0 1px #c8a96e;
+    }
+    .service-card .bg-img { transition: transform 0.7s ease; }
+    .service-card:hover .bg-img { transform: scale(1.06); }
+
+    /* Team card */
+    .team-card { transition: transform 0.3s ease; }
+    .team-card:hover { transform: translateY(-6px); }
+
+    /* Before/After slider */
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+    }
+    .ba-before, .ba-after {
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .ba-after { clip-path: inset(0 50% 0 0); }
+    .ba-handle {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #c8a96e;
+      transform: translateX(-50%);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .ba-handle-circle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px; height: 46px;
+      background: #c8a96e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 5px rgba(200,169,110,0.25);
+    }
+    .ba-label {
+      position: absolute;
+      top: 14px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      pointer-events: none;
+      z-index: 11;
+    }
+    .ba-label-before { left: 12px; background: rgba(0,0,0,0.65); color: #f5f0e8; }
+    .ba-label-after  { right: 12px; background: #c8a96e; color: #0f1a14; }
+
+    /* Form fields */
+    .form-field {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,169,110,0.3);
+      color: #f5f0e8;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-field:focus {
+      outline: none;
+      border-color: #c8a96e;
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.15);
+    }
+    .form-field::placeholder { color: #7a8c80; }
+
+    /* Stars */
+    .star { color: #c8a96e; }
+
+    /* Hamburger lines */
+    .hb-line {
+      display: block;
+      width: 24px; height: 2px;
+      background: #f5f0e8;
+      margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+  </style>
+</head>
+<body class="bg-[#0f1a14] text-[#f5f0e8] pb-20 md:pb-0">
+
+  <!-- ================================================================
+       NAVIGATION
+  ================================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Wordmark -->
+      <a href="index.html" class="font-heading font-black text-lg sm:text-xl md:text-2xl tracking-tight leading-tight">
+        <span class="text-[#c8a96e]">JK</span><span class="text-[#f5f0e8]"> Hardscapes </span><span class="text-[#f5f0e8]">&amp; </span><span class="text-[#c8a96e]">Excavating</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-xs font-heading font-semibold uppercase tracking-widest text-[#f5f0e8] hover:text-[#c8a96e] transition-colors">Our Services</a>
+        <a href="#team"     class="text-xs font-heading font-semibold uppercase tracking-widest text-[#f5f0e8] hover:text-[#c8a96e] transition-colors">Our Team</a>
+        <a href="#gallery"  class="text-xs font-heading font-semibold uppercase tracking-widest text-[#f5f0e8] hover:text-[#c8a96e] transition-colors">Our Work</a>
+        <a href="gallery.html" class="text-xs font-heading font-semibold uppercase tracking-widest text-[#f5f0e8] hover:text-[#c8a96e] transition-colors">Our Gallery</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <a href="#quote" class="hidden md:block btn-gold px-6 py-2.5 rounded text-xs uppercase tracking-wider">Get a Quote</a>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden p-1" aria-label="Toggle menu">
+        <span class="hb-line"></span>
+        <span class="hb-line"></span>
+        <span class="hb-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#1a2d22] mt-3 rounded-xl overflow-hidden border border-[#c8a96e]/20">
+      <div class="flex flex-col p-5 gap-1">
+        <a href="#services" class="mobile-nav-link text-sm font-heading font-semibold uppercase tracking-wider text-[#f5f0e8] hover:text-[#c8a96e] py-3 border-b border-white/10 transition-colors">Our Services</a>
+        <a href="#team"     class="mobile-nav-link text-sm font-heading font-semibold uppercase tracking-wider text-[#f5f0e8] hover:text-[#c8a96e] py-3 border-b border-white/10 transition-colors">Our Team</a>
+        <a href="#gallery"  class="mobile-nav-link text-sm font-heading font-semibold uppercase tracking-wider text-[#f5f0e8] hover:text-[#c8a96e] py-3 border-b border-white/10 transition-colors">Our Work</a>
+        <a href="gallery.html" class="mobile-nav-link text-sm font-heading font-semibold uppercase tracking-wider text-[#f5f0e8] hover:text-[#c8a96e] py-3 border-b border-white/10 transition-colors">Our Gallery</a>
+        <a href="#quote"    class="mobile-nav-link btn-gold text-center py-3.5 rounded-lg text-sm uppercase tracking-wider mt-3">Get a Free Quote</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background image -->
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image: url('images/hero-bg.png');"></div>
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0f1a14]/75 via-[#0f1a14]/55 to-[#0f1a14]"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6 pt-32 pb-40">
+      <div class="inline-block mb-5 px-5 py-1.5 border border-[#c8a96e]/40 rounded-full text-[#c8a96e] text-[11px] font-heading font-semibold tracking-[0.22em] uppercase">
+        Northeast Ohio's Premium Outdoor Builders
+      </div>
+        <h1 class="font-heading font-black text-5xl sm:text-6xl md:text-7xl leading-[1.05] mb-6">
+        Premium Hardscapes<br>
+        <span class="text-[#c8a96e]">&amp; Outdoor Construction.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-[var(--tw-ring-offset-color)] max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+        Specializing in custom ponds, brick patios, and expert construction across Northeast Ohio.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#quote"    class="btn-gold px-9 py-4 rounded text-sm uppercase tracking-wider">Get Your Free Quote</a>
+        <a href="#services" class="px-9 py-4 rounded text-sm uppercase tracking-wider border border-[#f5f0e8]/20 text-[#f5f0e8] hover:border-[#c8a96e] hover:text-[#c8a96e] transition-colors font-heading font-semibold">View Our Services</a>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-[#7a8c80]">
+      <span class="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-[#c8a96e]/60 to-transparent"></div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       TRUST BAR
+  ================================================================ -->
+  <section class="bg-[#1a2d22] border-y border-[#c8a96e]/20">
+    <div class="max-w-5xl mx-auto px-6 py-6 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#c8a96e]/15">
+      <div class="flex items-center justify-center gap-3 py-4 sm:py-0">
+        <svg class="w-5 h-5 text-[#c8a96e] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <span class="font-heading font-semibold text-sm tracking-widest uppercase">Licensed &amp; Insured</span>
+      </div>
+      <div class="flex items-center justify-center gap-3 py-4 sm:py-0">
+        <svg class="w-5 h-5 text-[#c8a96e] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+        </svg>
+        <span class="font-heading font-semibold text-sm tracking-widest uppercase">Northeast Ohio Based</span>
+      </div>
+      <div class="flex items-center justify-center gap-3 py-4 sm:py-0">
+        <svg class="w-5 h-5 text-[#c8a96e] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+        </svg>
+        <span class="font-heading font-semibold text-sm tracking-widest uppercase">10+ Years Experience</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       SERVICES
+  ================================================================ -->
+  <section id="services" class="py-28 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16 fade-up">
+        <h2 class="font-heading font-black text-4xl md:text-5xl">What we build</h2>
+        <p class="text-[#7a8c80] mt-4 max-w-xl mx-auto text-sm leading-relaxed">Every project is built with the attention of a craftsman and the standards of a contractor who puts their name on it.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Water Features -->
+        <a href="gallery.html" class="service-card fade-up rounded-2xl overflow-hidden relative block" style="height:480px;">
+          <div class="bg-img absolute inset-0 bg-cover bg-center"
+               style="background-image: url('images/water-features.png');"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f1a14] via-[#0f1a14]/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <div class="w-10 h-0.5 bg-[#c8a96e] mb-5"></div>
+            <h3 class="font-heading font-black text-2xl mb-3">Water Features</h3>
+            <p class="text-[#7a8c80] text-sm leading-relaxed">Custom koi ponds, backyard waterfalls, and tranquil water habitats — designed to last decades and built to impress.</p>
+          </div>
+        </a>
+
+        <!-- Hardscaping -->
+        <a href="gallery.html" class="service-card fade-up rounded-2xl overflow-hidden relative block" style="height:480px; transition-delay:0.15s;">
+          <div class="bg-img absolute inset-0 bg-cover bg-center"
+               style="background-image: url('images/hardscaping.png');"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f1a14] via-[#0f1a14]/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <div class="w-10 h-0.5 bg-[#c8a96e] mb-5"></div>
+            <h3 class="font-heading font-black text-2xl mb-3">Hardscaping</h3>
+            <p class="text-[#7a8c80] text-sm leading-relaxed">Professional brickwork, custom paver patios, and retaining walls that add real value and lasting curb appeal to your property.</p>
+          </div>
+        </a>
+
+        <!-- Custom Structures -->
+        <a href="gallery.html" class="service-card fade-up rounded-2xl overflow-hidden relative block" style="height:480px; transition-delay:0.3s;">
+          <div class="bg-img absolute inset-0 bg-cover bg-center"
+               style="background-image: url('images/custom-structures.png');"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f1a14] via-[#0f1a14]/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <div class="w-10 h-0.5 bg-[#c8a96e] mb-5"></div>
+            <h3 class="font-heading font-black text-2xl mb-3">Custom Structures</h3>
+            <p class="text-[#7a8c80] text-sm leading-relaxed">High-end sheds, pergolas, and custom outdoor builds — crafted from quality materials with the finish of a fine carpenter.</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       MEET THE TEAM
+  ================================================================ -->
+  <section id="team" class="py-28 px-6" style="background: linear-gradient(180deg, #0f1a14 0%, #1a2d22 50%, #0f1a14 100%);">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16 fade-up">
+        <span class="text-[#c8a96e] text-[11px] font-heading font-semibold tracking-[0.25em] uppercase">The Owners</span>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mt-3">Meet Matt &amp; Joe</h2>
+        <p class="text-[#7a8c80] mt-4 max-w-xl mx-auto text-sm leading-relaxed">Two tradesmen who built their reputation one project at a time — right here in Northeast Ohio.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Matt -->
+        <div class="team-card fade-up bg-[#1a2d22] border border-[#c8a96e]/20 rounded-2xl p-8 flex flex-col items-center text-center">
+          <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-[#c8a96e]/50 mb-6 flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80"
+                 alt="Matt" class="w-full h-full object-cover">
+          </div>
+          <h3 class="font-heading font-black text-2xl mb-1">Matt</h3>
+          <p class="text-[#c8a96e] text-xs font-heading font-semibold uppercase tracking-[0.18em] mb-5">Lead Builder</p>
+          <p class="text-[#7a8c80] text-sm leading-relaxed">With over a decade of hands-on experience in masonry and outdoor construction, Matt brings meticulous craftsmanship and project management expertise to every job. If it's built from brick, stone, or timber — Matt built it right.</p>
+          <div class="mt-6 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 w-full text-center">
+            <div>
+              <div class="font-heading font-black text-xl text-[#c8a96e]">10+</div>
+              <div class="text-[#7a8c80] text-[10px] uppercase tracking-wider mt-1">Yrs Exp.</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-xl text-[#c8a96e]">80+</div>
+              <div class="text-[#7a8c80] text-[10px] uppercase tracking-wider mt-1">Patios Built</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-xl text-[#c8a96e]">NE Ohio</div>
+              <div class="text-[#7a8c80] text-[10px] uppercase tracking-wider mt-1">Local</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Joe -->
+        <div class="team-card fade-up bg-[#1a2d22] border border-[#c8a96e]/20 rounded-2xl p-8 flex flex-col items-center text-center" style="transition-delay:0.15s;">
+          <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-[#c8a96e]/50 mb-6 flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=80"
+                 alt="Joe" class="w-full h-full object-cover">
+          </div>
+          <h3 class="font-heading font-black text-2xl mb-1">Joe</h3>
+          <p class="text-[#c8a96e] text-xs font-heading font-semibold uppercase tracking-[0.18em] mb-5">Owner &amp; Hardscape Specialist</p>
+          <p class="text-[#7a8c80] text-sm leading-relaxed">Joe has spent his career mastering the art and science of water features — from small backyard ponds to large-scale koi ecosystems. His eye for design and passion for the craft means every water feature is as functional as it is breathtaking.</p>
+          <div class="mt-6 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 w-full text-center">
+            <div>
+              <div class="font-heading font-black text-xl text-[#c8a96e]">10+</div>
+              <div class="text-[#7a8c80] text-[10px] uppercase tracking-wider mt-1">Yrs Exp.</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-xl text-[#c8a96e]">60+</div>
+              <div class="text-[#7a8c80] text-[10px] uppercase tracking-wider mt-1">Ponds Built</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-xl text-[#c8a96e]">NE Ohio</div>
+              <div class="text-[#7a8c80] text-[10px] uppercase tracking-wider mt-1">Local</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       BEFORE & AFTER GALLERY
+  ================================================================ -->
+  <section id="gallery" class="py-28 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16 fade-up">
+        <span class="text-[#c8a96e] text-[11px] font-heading font-semibold tracking-[0.25em] uppercase">Our Work</span>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mt-3">Before &amp; After</h2>
+        <p class="text-[#7a8c80] mt-4 max-w-xl mx-auto text-sm leading-relaxed">Drag the handle left or right to see the full transformation. Every project tells a story.</p>
+        <div class="mt-8">
+          <a href="gallery.html" class="inline-flex items-center justify-center px-8 py-3 rounded text-sm uppercase tracking-wider border border-[#f5f0e8]/20 text-[#f5f0e8] hover:border-[#c8a96e] hover:text-[#c8a96e] transition-colors font-heading font-semibold">View Gallery</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+
+        <!-- Pair 1: Pond -->
+        <div class="fade-up">
+          <div class="ba-container rounded-2xl" style="height:380px;">
+            <div class="ba-before"
+                 style="background-image: url('images/pond-after.png');"></div>
+            <div class="ba-after"
+                 style="background-image: url('images/pond-before.png');"></div>
+            <span class="ba-label ba-label-before">Before</span>
+            <span class="ba-label ba-label-after">After</span>
+            <div class="ba-handle">
+              <div class="ba-handle-circle">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="#0f1a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="font-heading font-bold text-[#f5f0e8]">Backyard Koi Pond</p>
+            <p class="text-[#7a8c80] text-sm mt-1">Poland, OH</p>
+          </div>
+        </div>
+
+        <!-- Pair 2: Patio -->
+        <div class="fade-up" style="transition-delay:0.15s;">
+          <div class="ba-container rounded-2xl" style="height:380px;">
+            <div class="ba-before"
+                 style="background-image: url('images/brick-patio-after.png');"></div>
+            <div class="ba-after"
+                 style="background-image: url('images/brick-patio-before.png');"></div>
+            <span class="ba-label ba-label-before">Before</span>
+            <span class="ba-label ba-label-after">After</span>
+            <div class="ba-handle">
+              <div class="ba-handle-circle">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="#0f1a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="font-heading font-bold text-[#f5f0e8]">Custom Brick Patio</p>
+            <p class="text-[#7a8c80] text-sm mt-1">Columbiana, OH</p>
+          </div>
+        </div>
+
+        <!-- Pair 3: Stone porch -->
+        <div class="fade-up" style="transition-delay:0.3s;">
+          <div class="ba-container rounded-2xl" style="height:380px;">
+            <div class="ba-before"
+                 style="background-image: url('images/stone-porch-after.png');"></div>
+            <div class="ba-after"
+                 style="background-image: url('images/stone-porch-before.png');"></div>
+            <span class="ba-label ba-label-before">Before</span>
+            <span class="ba-label ba-label-after">After</span>
+            <div class="ba-handle">
+              <div class="ba-handle-circle">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="#0f1a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="font-heading font-bold text-[#f5f0e8]">Stone Porch</p>
+            <p class="text-[#7a8c80] text-sm mt-1">Canfield, OH</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       TESTIMONIALS
+  ================================================================ -->
+  <section id="reviews" class="py-28 px-6" style="background: linear-gradient(180deg, #0f1a14 0%, #1a2d22 50%, #0f1a14 100%);">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16 fade-up">
+        <span class="text-[#c8a96e] text-[11px] font-heading font-semibold tracking-[0.25em] uppercase">What Clients Say</span>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mt-3">Real Reviews</h2>
+        <p class="text-[#7a8c80] mt-4 max-w-xl mx-auto text-sm leading-relaxed">We let our work — and our customers — do the talking.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Review 1 -->
+        <div class="fade-up bg-[#1a2d22] border border-[#c8a96e]/20 rounded-2xl p-8 flex flex-col">
+          <div class="flex gap-0.5 mb-5">
+            <span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span>
+          </div>
+          <p class="text-[#f5f0e8] leading-relaxed text-sm flex-1 mb-6">"Matt and Joe built us the most beautiful koi pond we've ever seen. Professional from start to finish, kept the job site clean, and finished ahead of schedule. Our backyard is completely transformed."</p>
+          <div class="flex items-center gap-3 pt-6 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-[#c8a96e]/15 flex items-center justify-center text-[#c8a96e] font-heading font-bold text-xs flex-shrink-0">DH</div>
+            <div>
+              <p class="font-heading font-semibold text-sm">Dave H.</p>
+              <p class="text-[#7a8c80] text-xs mt-0.5">Canfield OH</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="fade-up bg-[#1a2d22] border border-[#c8a96e]/20 rounded-2xl p-8 flex flex-col" style="transition-delay:0.15s;">
+          <div class="flex gap-0.5 mb-5">
+            <span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span>
+          </div>
+          <p class="text-[#f5f0e8] leading-relaxed text-sm flex-1 mb-6">"We had a large brick patio put in and the quality is outstanding. The crew was respectful, pricing was fair, and the finished product looks like it cost twice what we paid. Highly recommend to anyone in the area."</p>
+          <div class="flex items-center gap-3 pt-6 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-[#c8a96e]/15 flex items-center justify-center text-[#c8a96e] font-heading font-bold text-xs flex-shrink-0">SR</div>
+            <div>
+              <p class="font-heading font-semibold text-sm">Sarah R.</p>
+              <p class="text-[#7a8c80] text-xs mt-0.5">Poland OH</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="fade-up bg-[#1a2d22] border border-[#c8a96e]/20 rounded-2xl p-8 flex flex-col" style="transition-delay:0.3s;">
+          <div class="flex gap-0.5 mb-5">
+            <span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span><span class="star text-lg">★</span>
+          </div>
+          <p class="text-[#f5f0e8] leading-relaxed text-sm flex-1 mb-6">"Joe designed and built a custom cedar shed for our property — it exceeded every expectation. Solid construction, beautiful finish, and it matched the aesthetic of our home perfectly. These guys are the real deal."</p>
+          <div class="flex items-center gap-3 pt-6 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-[#c8a96e]/15 flex items-center justify-center text-[#c8a96e] font-heading font-bold text-xs flex-shrink-0">TM</div>
+            <div>
+              <p class="font-heading font-semibold text-sm">Tom M.</p>
+              <p class="text-[#7a8c80] text-xs mt-0.5">Columbiana OH</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-14 flex justify-center fade-up">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=JK+Hardscapes+Excavating+Ohio"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-gold px-9 py-4 rounded text-sm uppercase tracking-wider inline-block text-center">
+          Leave us a Review
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       QUOTE FORM
+  ================================================================ -->
+  <section id="quote" class="py-28 px-6">
+    <div class="max-w-2xl mx-auto">
+
+      <div class="text-center mb-12 fade-up">
+        <span class="text-[#c8a96e] text-[11px] font-heading font-semibold tracking-[0.25em] uppercase">Let's Build Something</span>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mt-3">Get a Free Quote</h2>
+        <p class="text-[#7a8c80] mt-4 text-sm">Tell us about your project — we'll reach out within 24 hours.</p>
+      </div>
+
+      <div class="fade-up bg-[#1a2d22] border border-[#c8a96e]/30 rounded-2xl p-8 md:p-12"
+           style="box-shadow: 0 0 80px rgba(200,169,110,0.06);">
+        <form action="https://formspree.io/f/xqenpjrp" method="POST">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label class="block text-[10px] font-heading font-semibold uppercase tracking-[0.18em] text-[#7a8c80] mb-2">Your Name</label>
+              <input type="text" name="name" required placeholder="John Smith" class="form-field w-full rounded-lg px-4 py-3 text-sm">
+            </div>
+            <div>
+              <label class="block text-[10px] font-heading font-semibold uppercase tracking-[0.18em] text-[#7a8c80] mb-2">Phone or Email</label>
+              <input type="text" name="contact" required placeholder="(330) 555-0100" class="form-field w-full rounded-lg px-4 py-3 text-sm">
+            </div>
+          </div>
+          <div class="mb-5">
+            <label class="block text-[10px] font-heading font-semibold uppercase tracking-[0.18em] text-[#7a8c80] mb-2">Your City</label>
+            <input type="text" name="city" placeholder="e.g. Medina, Akron, Hudson, Canton..." class="form-field w-full rounded-lg px-4 py-3 text-sm">
+          </div>
+          <div class="mb-6">
+            <label class="block text-[10px] font-heading font-semibold uppercase tracking-[0.18em] text-[#7a8c80] mb-2">Describe Your Project</label>
+            <textarea name="message" rows="5" required placeholder="Tell us what you have in mind — type of project, approximate size, timeline, budget range, etc." class="form-field w-full rounded-lg px-4 py-3 text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-gold w-full py-4 rounded-lg text-sm uppercase tracking-wider">
+            Send My Request
+          </button>
+          <p class="text-center text-[#7a8c80] text-xs mt-4">No spam, no pressure. Just a friendly conversation about your project.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer class="bg-[#1a2d22] border-t border-[#c8a96e]/20 pt-16 pb-8 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div>
+          <div class="font-heading font-black text-xl sm:text-2xl mb-1 leading-tight">
+            <span class="text-[#c8a96e]">JK</span><span class="text-[#f5f0e8]"> Hardscapes </span><span class="text-[#f5f0e8]">&amp; </span><span class="text-[#c8a96e]">Excavating</span>
+          </div>
+          <p class="text-[#7a8c80] text-sm leading-relaxed mt-4">Premium outdoor construction and masonry. Built by hand, built to last.</p>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-[#f5f0e8] mb-5">Contact</h4>
+          <div class="space-y-3 text-sm text-[#7a8c80]">
+            <p class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#c8a96e] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+              </svg>
+              (330) 555-0100
+            </p>
+            <p class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#c8a96e] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+              </svg>
+              hello@jkhardscapes.com
+            </p>
+            <p class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#c8a96e] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+              Northeast Ohio
+            </p>
+          </div>
+        </div>
+
+        <!-- Service Area -->
+        <div>
+          <h4 class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-[#f5f0e8] mb-5">Service Area</h4>
+          <p class="text-sm text-[#7a8c80] leading-relaxed">Serving Cleveland, Akron, Canton, Medina, Hudson, Wooster, and surrounding Northeast Ohio communities.</p>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#7a8c80]">
+        <p>&copy; 2026 JK Hardscapes &amp; Excavating. All rights reserved.</p>
+        <p>Licensed &amp; Insured &middot; Northeast Ohio</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       MOBILE STICKY CTA
+  ================================================================ -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 py-3 bg-[#0f1a14]/96 border-t border-[#c8a96e]/20"
+       style="backdrop-filter: blur(8px);">
+    <a href="#quote" class="btn-gold flex items-center justify-center gap-2 py-4 rounded-xl text-sm uppercase tracking-wider w-full">
+      Get a Free Quote
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </a>
+  </div>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+    // ── Nav: transparent → solid on scroll ───────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.backgroundColor = '#0f1a14';
+        navbar.style.boxShadow = '0 2px 24px rgba(0,0,0,0.6)';
+      } else {
+        navbar.style.backgroundColor = 'transparent';
+        navbar.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+
+    // ── Hamburger menu ────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ── Scroll fade-up via IntersectionObserver ───────────────────
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+    // ── Before & After sliders ────────────────────────────────────
+    document.querySelectorAll('.ba-container').forEach(container => {
+      const afterEl  = container.querySelector('.ba-after');
+      const handleEl = container.querySelector('.ba-handle');
+      let isDragging = false;
+
+      function setPosition(clientX) {
+        const rect = container.getBoundingClientRect();
+        const pct  = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        afterEl.style.clipPath   = `inset(0 ${100 - pct}% 0 0)`;
+        handleEl.style.left      = pct + '%';
+      }
+
+      // Mouse
+      container.addEventListener('mousedown',  e => { isDragging = true; setPosition(e.clientX); });
+      window.addEventListener('mousemove',     e => { if (isDragging) setPosition(e.clientX); });
+      window.addEventListener('mouseup',       ()  => { isDragging = false; });
+
+      // Touch
+      container.addEventListener('touchstart', e => { isDragging = true; setPosition(e.touches[0].clientX); }, { passive: true });
+      container.addEventListener('touchmove',  e => { if (isDragging) setPosition(e.touches[0].clientX); }, { passive: true });
+      container.addEventListener('touchend',   ()  => { isDragging = false; });
+    });
+  </script>
+
+</body>
+</html>
